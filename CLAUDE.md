@@ -9,6 +9,23 @@ It holds design tokens and a preview page. Consumer projects
 (portfolio, future products) vendor a copy of the CSS. This repo contains
 only the system and its preview, never the consumer apps.
 
+## Latest status file (must follow)
+
+`Conversation/latest-status.md` carries the current state of this project so the next
+AI can start without asking. Read it after this file. Seven rules, the same across all
+of Amie's projects.
+
+1. **One file, overwritten.** It shows the current state only, never a growing log.
+2. **Update it before the round ends** whenever something was finished, a file changed,
+   a decision made, work handed back, a prompt sent.
+3. **Real timestamps.** Run `TZ=Asia/Bangkok date "+%Y-%m-%d %H:%M"`, never guess. Thai time.
+4. **Thai, short, tables** where a table reads better than prose.
+5. **Status only, not knowledge.** Rules, facts and settled decisions go in this file
+   (CLAUDE.md), which is why this project has no separate `reference.md`.
+6. **Never invent.** Ask Amie, or write "ยังไม่ยืนยัน".
+7. **Internal.** It lives in `Conversation/`, which is gitignored. Never commit it,
+   never put it anywhere public.
+
 ## Files
 
 - `amies-design-system.css` — all design tokens (CSS custom properties). This
