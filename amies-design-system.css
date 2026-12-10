@@ -1,6 +1,6 @@
 /* =========================================================
    Amie's Design System — Design Tokens
-   Version 1.0.0
+   Version 1.1.0
    Single source of truth. Edit a value here and it updates
    every project that loads this file. Bump the version above
    and tag the commit whenever this file changes, so a consumer
@@ -176,6 +176,7 @@ body h3{font-family:var(--font-display);font-weight:var(--weight-semibold);font-
 .card-img img{width:100%;height:100%;object-fit:cover;display:block;}
 .card-content:hover .card-img{filter:blur(20px) brightness(.6);transform:scale(1.06);}
 .card-label{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;opacity:0;transition:opacity .3s;}
+.card-title{font-family:var(--font-display);font-weight:var(--weight-semibold);font-size:var(--text-body);letter-spacing:var(--tracking-snug);color:var(--ink);}
 .card-label .card-title{font-family:var(--font-display);font-weight:var(--weight-semibold);font-size:var(--text-h3);color:var(--white);margin-bottom:4px;}
 .card-label .card-meta{font-size:var(--text-sm);color:var(--white-soft);}
 .card-content:hover .card-label{opacity:1;}
@@ -208,6 +209,19 @@ body h3{font-family:var(--font-display);font-weight:var(--weight-semibold);font-
 .pullquote blockquote{font-family:var(--font-display);font-style:italic;font-weight:var(--weight-regular);font-size:var(--text-quote);line-height:var(--leading-snug);letter-spacing:var(--tracking-snug);color:var(--ink);}
 .pullquote blockquote::before{content:"\201C";color:var(--accent);}
 .pullquote blockquote::after{content:"\201D";color:var(--accent);}
+
+/* ---- section divider ----
+   An h3 on the left, a hairline filling the rest of the row. No nowrap on the
+   heading: at narrow widths it wraps and the rule keeps its 24px floor, so the
+   row never overflows and the line never disappears. */
+.section-divider{display:flex;align-items:center;gap:var(--space-block);margin-bottom:var(--space-section);}
+.section-divider h3{margin:0;}
+.section-divider .rule{flex:1 1 auto;min-width:24px;height:1px;background:var(--line);border:0;}
+
+/* ---- contact link ---- */
+.contact-link{font-family:var(--font-display);font-size:var(--text-h3);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-snug);color:var(--ink);text-decoration:none;transition:color .2s;}
+.contact-link:hover{color:var(--secondary);}
+.contact-sep{font-size:var(--text-h3);font-weight:var(--weight-regular);color:var(--line);}
 
 /* ---- post-it ----
    Square sticky note for a short editorial statement (a "How might we", a Goal).
