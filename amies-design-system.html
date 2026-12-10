@@ -40,7 +40,8 @@
 
   .ds-block{margin-bottom:40px;}
   .ds-block:last-child{margin-bottom:0;}
-  .ds-block h3{
+  /* direct child only: an h3 inside a demo must keep its real component styling */
+  .ds-block > h3{
     font-size:var(--text-label);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-wide);text-transform:uppercase;
     color:var(--secondary);margin-bottom:18px;
   }
@@ -437,6 +438,42 @@
         <div class="ds-stage col">
           <div class="pullquote"><blockquote>Why settle for a compromise when you can design the whole experience.</blockquote></div>
         </div>
+      </div>
+
+      <div class="ds-block">
+        <h3>Section divider</h3>
+        <div class="ds-stage col">
+          <div class="section-divider" style="margin-bottom:0;">
+            <h3>Side projects</h3>
+            <hr class="rule">
+          </div>
+          <div class="section-divider" style="margin-bottom:0;">
+            <h3>Language and education</h3>
+            <hr class="rule">
+          </div>
+        </div>
+        <div class="ds-note"><span class="mono">.section-divider</span> opens a block with an <span class="mono">h3</span> and a hairline across the rest of the row. The heading is not <span class="mono">nowrap</span>: a long one wraps instead of pushing the row wider than the page, and <span class="mono">.rule</span> keeps a 24px floor so the line never vanishes. It carries <span class="mono">--space-section</span> below it by default, overridden to 0 in this demo only.</div>
+      </div>
+
+      <div class="ds-block">
+        <h3>Contact link</h3>
+        <div class="ds-stage">
+          <a class="contact-link" href="#">hello@example.com</a>
+          <span class="contact-sep">&middot;</span>
+          <a class="contact-link" href="#">LinkedIn</a>
+        </div>
+        <div class="ds-note"><span class="mono">.contact-link</span>: display font at <span class="mono">--text-h3</span>, ink, no underline, navy on hover. Separate a row of them with <span class="mono">.contact-sep</span>, which is the same size in <span class="mono">--line</span>.</div>
+      </div>
+
+      <div class="ds-block">
+        <h3>Card title</h3>
+        <div class="ds-stage col">
+          <div class="card" style="max-width:360px;">
+            <div class="card-title">Walking the cat, working the day</div>
+            <p style="margin:6px 0 0;color:var(--ink-soft);font-size:var(--text-sm);">A compact heading for a card, smaller than a full h3.</p>
+          </div>
+        </div>
+        <div class="ds-note"><span class="mono">.card-title</span>: display font, semibold, <span class="mono">--text-body</span>, ink. Use it for a card heading that should read as display type without taking the full <span class="mono">h3</span> size. Inside <span class="mono">.card-label</span> it still renders white at <span class="mono">--text-h3</span>, since that rule is the more specific one.</div>
       </div>
 
       <div class="ds-block">
