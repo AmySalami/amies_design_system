@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Navigation &middot; Amie&rsquo;s Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="amies-design-system.css" />
+<link rel="stylesheet" href="ds-preview.css" />
+</head>
+<body class="ds-page">
+<div class="ds-layout">
+  <main class="ds-main"><div class="inner">
+    <header class="ds-page-head">
+      <p class="eyebrow">Components</p>
+      <h1>Navigation</h1>
+      <p class="ds-lead">The glass pill nav bar and its buttons.</p>
+    </header>
+
+    <div class="ds-block">
+      <h3>Navigation tab</h3>
+      <div class="ds-stage" style="justify-content:center;">
+        <nav class="nav-bar">
+          <a class="nav-btn nav-active">My Crafts</a>
+          <a class="nav-btn">My Story</a>
+        </nav>
+      </div>
+      <div class="ds-note"><span class="mono">.nav-bar</span>: glass pill container, blur + faint white bg. <span class="mono">.nav-btn</span>: navy text, pill radius. <span class="mono">.nav-active</span>: white-mid fill + subtle shadow. Hover and active text use <span class="mono">--ink</span>, not <span class="mono">--accent-dark</span>.</div>
+    </div>
+
+    <footer class="ds-foot">Amie&rsquo;s Design System &middot; shared tokens and components.</footer>
+  </div></main>
+</div>
+<script src="ds-preview.js"></script>
+</body>
+</html>

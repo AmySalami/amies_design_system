@@ -1,0 +1,158 @@
+/* =========================================================
+   Preview chrome for Amie's Design System.
+   Nothing in this file is part of the system itself. It styles the
+   documentation site only: the sidebar, the specimen tables, the stages.
+   Every page links this file plus amies-design-system.css.
+   ========================================================= */
+/* tokens live in amies-design-system.css (single source of truth) */
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  /* family, size, leading and colour come from the design system's own base
+     rule: the preview page must prove that linking the file is enough. */
+  body{background:var(--paper);-webkit-font-smoothing:antialiased;}
+  a{color:inherit;}
+
+  /* ---------------- DOC SHELL ---------------- */
+  .ds-shell{max-width:980px;margin:0 auto;padding:0 var(--gutter);}
+  .ds-hero{padding:72px 0 30px;border-bottom:1px solid var(--line);}
+  .ds-hero .eyebrow{margin-bottom:20px;}
+  .ds-hero h1{
+    font-family:var(--font-display);font-weight:var(--weight-medium);color:var(--secondary);
+    font-size:var(--text-h1);line-height:var(--leading-tight);letter-spacing:var(--tracking-tight);margin-bottom:16px;
+  }
+  .ds-hero p{max-width:560px;color:var(--ink-soft);font-size:var(--text-body-lg);}
+
+  .ds-section{padding:54px 0;border-bottom:1px solid var(--line);}
+  .ds-section:last-child{border-bottom:none;}
+  .ds-section > h2{
+    font-family:var(--font-display);font-weight:var(--weight-medium);color:var(--secondary);
+    font-size:var(--text-h2);letter-spacing:var(--tracking-tight);margin-bottom:6px;
+  }
+  .ds-section > .ds-lead{color:var(--ink-soft);font-size:var(--text-lead);max-width:620px;margin-bottom:34px;}
+
+  .ds-block{margin-bottom:40px;}
+  .ds-block:last-child{margin-bottom:0;}
+  /* direct child only: an h3 inside a demo must keep its real component styling */
+  .ds-block > h3{
+    font-size:var(--text-label);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-wide);text-transform:uppercase;
+    color:var(--secondary);margin-bottom:18px;
+  }
+
+  /*
+    .ds-stage, the neutral container for the demos on this page.
+    Use it when the component has no visible frame of its own (buttons, badges, tags, nav, quotes).
+    Omit it when the component already has its own border or container
+    (card, glance, imgslot, where the component's own chrome is the demo).
+  */
+  .ds-stage{
+    background:var(--paper);
+    border:1px solid var(--line);border-radius:var(--r-md);
+    padding:34px 30px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;
+  }
+  .ds-stage.col{flex-direction:column;align-items:stretch;}
+  .ds-note{font-size:var(--text-tag);color:var(--ink-soft);margin-top:12px;}
+  .ds-note code,.mono{
+    font-family:var(--font-mono);font-size:var(--text-eyebrow);
+    background:var(--ink-wash);padding:1px 6px;border-radius:5px;color:var(--ink);
+  }
+
+  /* ---------------- COLOR ---------------- */
+  .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;}
+  .swatch{border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:var(--white);}
+  .swatch .chip{height:84px;}
+  .swatch .meta{padding:13px 15px;}
+  .swatch .nm{font-weight:var(--weight-semibold);font-size:var(--text-sm);color:var(--ink);}
+  .swatch .hex{font-family:var(--font-mono);font-size:var(--text-label);color:var(--ink-soft);margin-top:2px;}
+  .swatch .role{font-size:var(--text-eyebrow);color:var(--ink-soft);margin-top:8px;line-height:var(--leading-medium);}
+  .swatch .var{font-family:var(--font-mono);font-size:var(--text-mono);color:var(--secondary);margin-top:6px;}
+
+  /* ---------------- TYPE ---------------- */
+  .type-row{
+    display:grid;grid-template-columns:1fr 220px;gap:20px;align-items:baseline;
+    padding:18px 0;border-bottom:1px dashed var(--line);
+  }
+  .type-row:last-child{border-bottom:none;}
+  .type-spec{font-size:var(--text-eyebrow);color:var(--ink-soft);line-height:var(--leading-relaxed);}
+  .type-spec b{color:var(--ink);font-weight:var(--weight-semibold);}
+  @media(max-width:640px){.type-row{grid-template-columns:1fr;gap:8px;}}
+
+  /* ---------------- SCALE TOKENS (radius / space / shadow) ---------------- */
+  .token-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;}
+  .token{border:1px solid var(--line);border-radius:var(--r-md);padding:16px;background:var(--white);text-align:center;}
+  .token .demo-box{height:64px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;}
+  .token .rad{width:64px;height:64px;background:var(--accent-soft);border:1px solid var(--line);}
+  .token .nm{font-weight:var(--weight-semibold);font-size:var(--text-caption);}
+  .token .val{font-family:var(--font-mono);font-size:var(--text-label);color:var(--ink-soft);margin-top:2px;}
+
+  .space-bar{background:var(--accent);height:10px;border-radius:3px;display:inline-block;vertical-align:middle;}
+  .space-table{width:100%;border-collapse:collapse;}
+  .space-table th{font-size:var(--text-label);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-wide);text-transform:uppercase;color:var(--secondary);text-align:left;padding:10px 14px;border-bottom:2px solid var(--line);}
+  .space-table td{padding:12px 14px;border-bottom:1px solid var(--line);font-size:var(--text-eyebrow);vertical-align:middle;color:var(--ink-soft);}
+  .space-table td:first-child{font-family:var(--font-mono);color:var(--secondary);white-space:nowrap;}
+  .space-table td:nth-child(2){white-space:nowrap;}
+  .space-table tbody tr:last-child td{border-bottom:none;}
+
+  .shadow-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:24px;}
+  .shadow-card{background:var(--paper);border-radius:var(--r-md);height:90px;display:flex;align-items:center;justify-content:center;font-size:var(--text-eyebrow);color:var(--ink-soft);}
+
+  /* preview-only: demo placeholder inside card-img */
+  .card-img .placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:var(--text-eyebrow);color:var(--ink-soft);}
+
+  /* roadmap node samples, project-specific, stays in the preview pages only */
+  .nodes{display:flex;gap:40px;flex-wrap:wrap;}
+  .node-demo{text-align:center;}
+  .node{width:42px;height:42px;border-radius:50%;background:var(--line);margin:0 auto 10px;display:flex;align-items:center;justify-content:center;}
+  .node.current{background:var(--paper);border:2px solid var(--accent);}
+  .node-demo .cap{font-size:var(--text-eyebrow);color:var(--ink-soft);}
+
+  body.ds-page{overflow-x:hidden;}
+  footer.ds-foot{padding:40px 0 70px;text-align:center;color:var(--ink-soft);font-size:var(--text-tag);}
+
+/* =========================================================
+   Site layout: fixed sidebar on the left, one topic per page
+   ========================================================= */
+.ds-layout{display:flex;align-items:flex-start;}
+.ds-side{
+  position:sticky;top:0;flex:0 0 250px;height:100vh;overflow-y:auto;
+  border-right:1px solid var(--line);padding:34px 0 40px;background:var(--paper);
+}
+.ds-side .brand{display:block;padding:0 26px 26px;text-decoration:none;}
+.ds-side .brand .nm{display:block;font-family:var(--font-display);font-weight:var(--weight-semibold);font-size:var(--text-h3);color:var(--secondary);line-height:var(--leading-snug);}
+.ds-side .brand .ver{display:block;font-family:var(--font-mono);font-size:var(--text-mono);color:var(--ink-soft);margin-top:4px;}
+.ds-side .grp{font-size:var(--text-label);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-wide);text-transform:uppercase;color:var(--ink-soft);padding:20px 26px 8px;}
+.ds-side a.nav{
+  display:block;padding:8px 26px;text-decoration:none;color:var(--ink);
+  font-size:var(--text-sm);border-left:2px solid transparent;transition:background .15s,color .15s;
+}
+.ds-side a.nav:hover{background:var(--paper-2);}
+.ds-side a.nav.here{border-left-color:var(--accent);color:var(--secondary);font-weight:var(--weight-semibold);background:var(--paper-2);}
+
+.ds-main{flex:1 1 auto;min-width:0;padding:0 var(--gutter) var(--space-zone);}
+.ds-main .inner{max-width:var(--wide);margin:0 auto;}
+.ds-page-head{padding:54px 0 10px;}
+.ds-page-head h1{font-size:var(--text-h2);}
+.ds-page-head .ds-lead{margin-top:10px;}
+
+/* the burger only exists under 900px, where the sidebar becomes a drawer */
+.ds-burger{display:none;position:fixed;top:14px;left:14px;z-index:20;background:var(--white);border:1px solid var(--line);border-radius:var(--r-sm);padding:9px 13px;font-size:var(--text-sm);font-weight:var(--weight-semibold);color:var(--secondary);cursor:pointer;box-shadow:var(--shadow-subtle);}
+@media (max-width:900px){
+  .ds-burger{display:block;}
+  .ds-side{position:fixed;z-index:19;left:0;top:0;width:250px;transform:translateX(-100%);transition:transform .25s ease;box-shadow:var(--shadow-panel);}
+  .ds-side.open{transform:translateX(0);}
+  .ds-main{padding-top:56px;}
+  /* clear the floating Menu button, which sits over the drawer */
+  .ds-side .brand{padding-top:46px;}
+}
+
+/* token name shown on a specimen card, same role as .swatch .var */
+.token .var{font-family:var(--font-mono);font-size:var(--text-mono);color:var(--secondary);margin-top:6px;}
+.type-spec .var{font-family:var(--font-mono);font-size:var(--text-mono);color:var(--secondary);display:block;margin-top:5px;line-height:var(--leading-medium);}
+.type-spec .use{display:block;margin-top:7px;color:var(--ink);}
+
+/* a specimen table keeps its own width and scrolls inside this wrapper,
+   rather than crushing its text columns once the sidebar takes 250px */
+.table-scroll{overflow-x:auto;}
+.table-scroll .space-table{min-width:960px;}
+/* the typography tables have three narrow columns and need far less room */
+.tok-narrow .space-table{min-width:460px;}

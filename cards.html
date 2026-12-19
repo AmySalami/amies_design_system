@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cards &middot; Amie&rsquo;s Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="amies-design-system.css" />
+<link rel="stylesheet" href="ds-preview.css" />
+</head>
+<body class="ds-page">
+<div class="ds-layout">
+  <main class="ds-main"><div class="inner">
+    <header class="ds-page-head">
+      <p class="eyebrow">Components</p>
+      <h1>Cards</h1>
+      <p class="ds-lead">Five cards with different jobs. Read the note on each before picking one.</p>
+    </header>
+
+    <div class="ds-block">
+      <h3>Card</h3>
+      <div class="card"><strong>Card.</strong> The reusable text container behind framing notes and roadmap milestones. Paper fill, hairline border, 18px radius.</div>
+    </div>
+
+    <div class="ds-block">
+      <h3>Card fill</h3>
+      <div class="card-grid">
+        <div class="card-fill">
+          <span class="badge">Phase label</span>
+          <h3 style="margin:10px 0 8px;">Phase 2: Unlocking Flexibility</h3>
+          <p style="margin:0;color:var(--ink-soft);font-size:var(--text-btn);">Shifting the role from "User" to "Owner". Workspace Flexibility and Exclusive Touchpoints build a psychological bridge before scaling the service.</p>
+        </div>
+        <div class="card-fill">
+          <span class="badge">Phase label</span>
+          <h3 style="margin:10px 0 8px;">Phase 3: Effortless Empathy</h3>
+          <p style="margin:0;color:var(--ink-soft);font-size:var(--text-btn);">Scaling the "Service" experience to its full potential. The system proactively surfaces patient context to deliver highly personalized care.</p>
+        </div>
+        <div class="card-fill">
+          <h3 style="margin:0 0 8px;">Phase 4: The Retention Engine</h3>
+          <p style="margin:0;color:var(--ink-soft);font-size:var(--text-btn);">Achieving the ultimate ecosystem. Patient Touchpoints expand into a Full Lifecycle Loop, predicting and automating recalls while keeping the schedule full.</p>
+        </div>
+      </div>
+      <div class="ds-note"><span class="mono">.card-fill</span>: paper-2 fill, no border, 22px radius. <span class="mono">.card-grid</span>: auto-switches 1 to 2 columns at ~720px container width. <span class="mono">.badge</span> inside is optional.</div>
+    </div>
+
+    <div class="ds-block">
+      <h3>Card content</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:180px 180px;gap:var(--space-block);">
+        <div class="card-content" style="grid-row:span 2;">
+          <div class="card-img"><div class="placeholder">Image</div></div>
+          <div class="card-label">
+            <div class="card-title">Project title</div>
+            <div class="card-meta">Category · Type · Year</div>
+          </div>
+        </div>
+        <div class="card-content">
+          <div class="card-img"><div class="placeholder">Image</div></div>
+          <div class="card-label">
+            <div class="card-title">Project title</div>
+            <div class="card-meta">Category · Type · Year</div>
+          </div>
+        </div>
+        <div class="card-content">
+          <div class="card-img"><div class="placeholder">Image</div></div>
+          <div class="card-label">
+            <div class="card-title">Project title</div>
+            <div class="card-meta">Category · Type · Year</div>
+          </div>
+        </div>
+      </div>
+      <div class="ds-note"><span class="mono">.card-content</span>: image-only tile, 22px radius, no border. Large card uses <span class="mono">grid-row:span 2</span>, so its height equals 2 small cards plus the gap automatically.</div>
+    </div>
+
+    <div class="ds-block">
+      <h3>Project card</h3>
+      <div class="card-project-grid" style="--card-project-min:240px;">
+        <a class="card-project" href="#">
+          <div class="frame"><span class="pending">Image pending</span></div>
+          <div class="body">
+            <div class="card-title">Walking the cat</div>
+            <p class="desc">A one or two line description that stays readable without hovering.</p>
+            <div class="tags"><span class="badge">Product</span> <span class="badge">2026</span></div>
+          </div>
+        </a>
+        <a class="card-project" href="#">
+          <div class="frame"><span class="pending">Image pending</span></div>
+          <div class="body">
+            <div class="card-title">Immunization record</div>
+            <p class="desc">Content is never hidden behind a hover state on this card.</p>
+            <div class="tags"><span class="badge">Health</span></div>
+          </div>
+        </a>
+      </div>
+      <div class="ds-note"><span class="mono">.card-project</span>: 16:10 frame on top, text below, the whole card one link. Only the frame lifts on hover, and the title, description and tags stay visible at all times, which is what separates it from <span class="mono">.card-content</span>. Inner parts are <span class="mono">.frame</span>, <span class="mono">.body</span>, <span class="mono">.desc</span>, <span class="mono">.tags</span>, with the title using <span class="mono">.card-title</span>. A frame with no image shows whatever sits in it, so a <span class="mono">.pending</span> span gives the placeholder state.<br><br><span class="mono">.card-project-grid</span> fills columns at <span class="mono">--card-project-min</span> (320px by default, 240px in this demo) with <span class="mono">--card-project-gap</span> between them. It owns no breakpoint on purpose: a page that needs these cards to flip to one column in step with something else on that page sets its own media query, since that rule belongs to the page, not to the card.</div>
+    </div>
+
+    <div class="ds-block">
+      <h3>Card title</h3>
+      <div class="ds-stage col">
+        <div class="card" style="max-width:360px;">
+          <div class="card-title">Walking the cat, working the day</div>
+          <p style="margin:6px 0 0;color:var(--ink-soft);font-size:var(--text-sm);">A compact heading for a card, smaller than a full h3.</p>
+        </div>
+      </div>
+      <div class="ds-note"><span class="mono">.card-title</span>: display font, semibold, <span class="mono">--text-body</span>, ink. Use it for a card heading that should read as display type without taking the full <span class="mono">h3</span> size. Inside <span class="mono">.card-label</span> it still renders white at <span class="mono">--text-h3</span>, since that rule is the more specific one.</div>
+    </div>
+
+    <footer class="ds-foot">Amie&rsquo;s Design System &middot; shared tokens and components.</footer>
+  </div></main>
+</div>
+<script src="ds-preview.js"></script>
+</body>
+</html>

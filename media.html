@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Media and data &middot; Amie&rsquo;s Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="amies-design-system.css" />
+<link rel="stylesheet" href="ds-preview.css" />
+</head>
+<body class="ds-page">
+<div class="ds-layout">
+  <main class="ds-main"><div class="inner">
+    <header class="ds-page-head">
+      <p class="eyebrow">Components</p>
+      <h1>Media and data</h1>
+      <p class="ds-lead">Image frames, the label grid, and the two diagram markers.</p>
+    </header>
+
+    <div class="ds-block">
+      <h3>Image slot</h3>
+      <div class="imgslot"><div class="frame"><div class="ico">&#9638;</div><div class="label">Image slot</div><div class="hint">Drop an &lt;img&gt; in and the placeholder chrome disappears</div></div></div>
+    </div>
+
+    <div class="ds-block">
+      <h3>Label grid</h3>
+      <div class="glance cols-3">
+          <div class="cell"><h4>Business</h4><p>An uppercase navy label over a short body line.</p></div>
+          <div class="cell"><h4>Tech</h4><p>Cells are split by a single hairline, with rounded outer corners.</p></div>
+          <div class="cell"><h4>Design</h4><p>Collapses to one column on narrow screens.</p></div>
+        </div>
+      <div class="ds-note"><span class="mono">.glance</span> ships as 2-up; add <span class="mono">.cols-3</span> for three.</div>
+    </div>
+
+    <div class="ds-block">
+      <h3>Roadmap nodes</h3>
+      <div class="ds-stage">
+        <div class="nodes">
+          <div class="node-demo"><div class="node current"><svg width="26" viewBox="0 0 26 18" aria-hidden="true"><ellipse cx="11" cy="11" rx="7" ry="4.5" fill="var(--ink)"/><circle cx="18" cy="8" r="3.4" fill="var(--ink)"/><path d="M15.4 5.2 L15.8 2.6 L17.4 4.7 Z" fill="var(--ink)"/><path d="M19 5 L19.6 2.6 L20.8 4.9 Z" fill="var(--ink)"/><rect x="6" y="13" width="1.4" height="4" fill="var(--ink)"/><rect x="9" y="13" width="1.4" height="4" fill="var(--ink)"/><rect x="13" y="13" width="1.4" height="4" fill="var(--ink)"/><path d="M4 9 q-3 -1 -3 -4" stroke="var(--ink)" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg></div><div class="cap">Current<br>(hosts walking cat)</div></div>
+          <div class="node-demo"><div class="node"></div><div class="cap">Upcoming</div></div>
+        </div>
+      </div>
+      <div class="ds-note">Nodes sit on a dashed <span class="mono">--line</span> track. The current node is paper with an amber ring and carries the animated cat marker.</div>
+    </div>
+
+    <div class="ds-block">
+      <h3>AI marker</h3>
+      <div class="ds-stage">
+        <svg width="64" height="64" viewBox="-26 -26 52 52" aria-label="AI sparkle marker">
+          <defs>
+            <linearGradient id="aiGrad" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" style="stop-color:var(--ai-1)"/><stop offset="0.38" style="stop-color:var(--ai-2)"/>
+              <stop offset="0.68" style="stop-color:var(--ai-3)"/><stop offset="1" style="stop-color:var(--ai-4)"/>
+            </linearGradient>
+          </defs>
+          <path d="M0,-20 C2.2,-8 8,-2.2 20,0 C8,2.2 2.2,8 0,20 C-2.2,8 -8,2.2 -20,0 C-8,-2.2 -2.2,-8 0,-20 Z" fill="url(#aiGrad)" stroke="url(#aiGrad)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+        <span class="mono">aiGrad: #F6953C &rarr; #F2618A &rarr; #9266EF &rarr; #4A90F4</span>
+      </div>
+      <div class="ds-note">The rainbow sparkle flags the AI-chosen path in diagrams. The only place a multi-color gradient is allowed.</div>
+    </div>
+
+    <footer class="ds-foot">Amie&rsquo;s Design System &middot; shared tokens and components.</footer>
+  </div></main>
+</div>
+<script src="ds-preview.js"></script>
+</body>
+</html>

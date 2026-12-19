@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Buttons and links &middot; Amie&rsquo;s Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="amies-design-system.css" />
+<link rel="stylesheet" href="ds-preview.css" />
+</head>
+<body class="ds-page">
+<div class="ds-layout">
+  <main class="ds-main"><div class="inner">
+    <header class="ds-page-head">
+      <p class="eyebrow">Components</p>
+      <h1>Buttons and links</h1>
+      <p class="ds-lead">Three button weights and the display link used for contact details.</p>
+    </header>
+
+    <div class="ds-block">
+      <h3>Buttons</h3>
+      <div class="ds-stage">
+        <a href="#" class="cta">Try the prototype</a>
+        <a href="#" class="back">Back to work</a>
+        <a href="#" class="ghost">Skip for now</a>
+        <a href="#" class="ghost scrolled">Skip for now</a>
+      </div>
+      <div class="ds-note">Primary <span class="mono">.cta</span>: amber fill, navy text, pill radius, lift on hover. Outline <span class="mono">.back</span>: ink border, inverts on hover. Ghost <span class="mono">.ghost</span>: text only, paper-2 fill on hover. Add <span class="mono">.scrolled</span> when sticky and page has scrolled: glass fill kicks in.</div>
+    </div>
+
+    <div class="ds-block">
+      <h3>Contact link</h3>
+      <div class="ds-stage">
+        <a class="contact-link" href="#">hello@example.com</a>
+        <span class="contact-sep">&middot;</span>
+        <a class="contact-link" href="#">LinkedIn</a>
+      </div>
+      <div class="ds-note"><span class="mono">.contact-link</span>: display font at <span class="mono">--text-h3</span>, ink, no underline, navy on hover. Separate a row of them with <span class="mono">.contact-sep</span>, which is the same size in <span class="mono">--line</span>.</div>
+    </div>
+
+    <footer class="ds-foot">Amie&rsquo;s Design System &middot; shared tokens and components.</footer>
+  </div></main>
+</div>
+<script src="ds-preview.js"></script>
+</body>
+</html>

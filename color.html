@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Color &middot; Amie&rsquo;s Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="amies-design-system.css" />
+<link rel="stylesheet" href="ds-preview.css" />
+</head>
+<body class="ds-page">
+<div class="ds-layout">
+  <main class="ds-main"><div class="inner">
+    <header class="ds-page-head">
+      <p class="eyebrow">Foundations</p>
+      <h1>Color</h1>
+      <p class="ds-lead">A warm paper base with two roles for the brand pair: amber for surfaces and icons, navy for type.</p>
+    </header>
+
+    <div class="ds-block">
+      <h3>Brand pair</h3>
+      <div class="swatches">
+        <div class="swatch">
+          <div class="chip" style="background:var(--accent);"></div>
+          <div class="meta"><div class="nm">Primary</div><div class="hex">#FFC400</div><div class="var">--accent</div><div class="role">Fills and icons only: buttons, badges, dots, the star, the AI sparkle. Never body text.</div></div>
+        </div>
+        <div class="swatch">
+          <div class="chip" style="background:var(--secondary);"></div>
+          <div class="meta"><div class="nm">Secondary</div><div class="hex">#1E3258</div><div class="var">--secondary</div><div class="role">Headings, labels, and any text sitting on a primary fill.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ds-block">
+      <h3>Neutrals</h3>
+      <div class="swatches">
+        <div class="swatch"><div class="chip" style="background:var(--paper);"></div><div class="meta"><div class="nm">Paper</div><div class="hex">#FBF7F0</div><div class="var">--paper</div><div class="role">Page background.</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--paper-2);"></div><div class="meta"><div class="nm">Paper 2</div><div class="hex">#F3ECE0</div><div class="var">--paper-2</div><div class="role">Raised surfaces and soft gradients.</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--ink);"></div><div class="meta"><div class="nm">Ink</div><div class="hex">#2A2622</div><div class="var">--ink</div><div class="role">Body text and strong text.</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--ink-soft);"></div><div class="meta"><div class="nm">Ink soft</div><div class="hex">#5C544B</div><div class="var">--ink-soft</div><div class="role">Secondary text and captions.</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--line);"></div><div class="meta"><div class="nm">Line</div><div class="hex">#E6DCCC</div><div class="var">--line</div><div class="role">Borders, dividers, dashed tracks.</div></div></div>
+      </div>
+    </div>
+
+    <div class="ds-block">
+      <h3>Support</h3>
+      <div class="swatches">
+        <div class="swatch"><div class="chip" style="background:var(--accent-soft);"></div><div class="meta"><div class="nm">Accent soft</div><div class="hex">#F2D9C6</div><div class="var">--accent-soft</div><div class="role">Soft tints and gentle fills.</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--sage);"></div><div class="meta"><div class="nm">Sage</div><div class="hex">#7E8B6F</div><div class="var">--sage</div><div class="role">Tertiary accent for data and secondary bars.</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--sage-soft);"></div><div class="meta"><div class="nm">Sage soft</div><div class="hex">#BCC1AF</div><div class="var">--sage-soft</div><div class="role">Sage as a surface. Carries navy text, unlike full sage.</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--highlight);"></div><div class="meta"><div class="nm">Highlight</div><div class="hex">rgba(255,196,0,.5)</div><div class="var">--highlight</div><div class="role">Inline text highlight (the <mark>mark</mark> token).</div></div></div>
+      </div>
+    </div>
+
+    <div class="ds-block">
+      <h3>Surfaces and whites</h3>
+      <div class="swatches">
+        <div class="swatch"><div class="chip" style="background:var(--paper-warm);border-bottom:1px solid var(--line);"></div><div class="meta"><div class="nm">Paper warm</div><div class="hex">#FFFDF9</div><div class="var">--paper-warm</div><div class="role">Gradient start, a shade warmer than paper. Used by the image slot.</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--paper);display:flex;align-items:center;justify-content:center;"><span style="background:var(--ink-wash);padding:8px 14px;border-radius:var(--r-xs);font-family:var(--font-mono);font-size:var(--text-mono);color:var(--ink);">--token</span></div><div class="meta"><div class="nm">Ink wash</div><div class="hex">rgba(42,38,34,.06)</div><div class="var">--ink-wash</div><div class="role">Background behind code and token names.</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--white);border-bottom:1px solid var(--line);"></div><div class="meta"><div class="nm">White</div><div class="hex">#fff</div><div class="var">--white</div><div class="role">Card surfaces and the status pill.</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--accent);"><div style="height:100%;background:var(--white-soft);"></div></div><div class="meta"><div class="nm">White soft</div><div class="hex">rgba(255,255,255,.5)</div><div class="var">--white-soft</div><div class="role">Tag background and the card meta line. Shown here over amber.</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--accent);"><div style="height:100%;background:var(--white-mid);"></div></div><div class="meta"><div class="nm">White mid</div><div class="hex">rgba(255,255,255,.8)</div><div class="var">--white-mid</div><div class="role">The active nav button fill.</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--accent);"><div style="height:100%;background:var(--white-faint);"></div></div><div class="meta"><div class="nm">White faint</div><div class="hex">rgba(255,255,255,.2)</div><div class="var">--white-faint</div><div class="role">The glass nav bar and a scrolled ghost button.</div></div></div>
+      </div>
+    </div>
+
+    <div class="ds-block">
+      <h3>AI gradient</h3>
+      <div class="swatches">
+        <div class="swatch"><div class="chip" style="background:var(--ai-1);"></div><div class="meta"><div class="nm">AI 1</div><div class="hex">#F6953C</div><div class="var">--ai-1</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--ai-2);"></div><div class="meta"><div class="nm">AI 2</div><div class="hex">#F2618A</div><div class="var">--ai-2</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--ai-3);"></div><div class="meta"><div class="nm">AI 3</div><div class="hex">#9266EF</div><div class="var">--ai-3</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--ai-4);"></div><div class="meta"><div class="nm">AI 4</div><div class="hex">#4A90F4</div><div class="var">--ai-4</div></div></div>
+      </div>
+      <div class="ds-note">The only place a multi-colour gradient is allowed. It marks the AI chosen path in a diagram, nothing else. See the AI marker on the Media and data page.</div>
+    </div>
+
+    <footer class="ds-foot">Amie&rsquo;s Design System &middot; shared tokens and components.</footer>
+  </div></main>
+</div>
+<script src="ds-preview.js"></script>
+</body>
+</html>

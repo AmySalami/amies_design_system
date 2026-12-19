@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Spacing and layout &middot; Amie&rsquo;s Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="amies-design-system.css" />
+<link rel="stylesheet" href="ds-preview.css" />
+</head>
+<body class="ds-page">
+<div class="ds-layout">
+  <main class="ds-main"><div class="inner">
+    <header class="ds-page-head">
+      <p class="eyebrow">Foundations</p>
+      <h1>Spacing and layout</h1>
+      <p class="ds-lead">Three tiers carry a page: inside a block, between blocks, between sections.</p>
+    </header>
+
+    <div class="ds-block">
+      <h3>Spacing rhythm</h3>
+      <div class="table-scroll"><table class="space-table">
+        <thead>
+          <tr>
+            <th>Token</th>
+            <th>Size</th>
+            <th>Use when</th>
+            <th>CSS rule</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>--space-paragraph</td>
+            <td><div class="space-bar" style="width:16px;"></div> 16px</td>
+            <td>Between body paragraphs</td>
+            <td><span class="mono">p + p { margin-top }</span>, applied globally by this file</td>
+          </tr>
+          <tr>
+            <td>--space-takeaway</td>
+            <td><div class="space-bar" style="width:20px;"></div> 20px</td>
+            <td>Gap between stacked items: takeaway list, card stack, or any repeated vertical group</td>
+            <td><span class="mono">gap</span> on flex containers</td>
+          </tr>
+          <tr>
+            <td>--space-block</td>
+            <td><div class="space-bar" style="width:24px;"></div> 24px</td>
+            <td>Between distinct blocks within the same section</td>
+            <td><span class="mono">margin-bottom</span> on block components</td>
+          </tr>
+          <tr>
+            <td>--gutter</td>
+            <td><div class="space-bar" style="width:32px;"></div> 32px</td>
+            <td>Side padding keeping content from the viewport edge</td>
+            <td><span class="mono">padding-inline</span> on page containers</td>
+          </tr>
+          <tr>
+            <td>--space-section</td>
+            <td><div class="space-bar" style="width:48px;"></div> 48px</td>
+            <td>Between major page sections</td>
+            <td><span class="mono">padding-block</span> on section elements</td>
+          </tr>
+          <tr>
+            <td>--space-zone</td>
+            <td><div class="space-bar" style="width:80px;"></div> 80px</td>
+            <td>Between distinct page zones (hero, work, etc.)</td>
+            <td><span class="mono">padding-block</span> on zone wrappers</td>
+          </tr>
+          <tr>
+            <td>--space-region</td>
+            <td><div class="space-bar" style="width:220px;"></div> 220px</td>
+            <td>Between large content regions, bigger than a zone</td>
+            <td><span class="mono">padding-block</span> on region wrappers</td>
+          </tr>
+          <tr>
+            <td>--space-page</td>
+            <td><div class="space-bar" style="width:400px;"></div> 400px</td>
+            <td>Top/bottom breathing room for the whole page</td>
+            <td><span class="mono">padding-block</span> on the page wrapper</td>
+          </tr>
+        </tbody>
+      </table></div>
+      <div class="ds-note">Content column <span class="mono">--max 760px</span> · wide column <span class="mono">--wide 1080px</span> · side gutter <span class="mono">--gutter 32px</span>. Only <span class="mono">p + p</span> is applied globally, all other spacing tokens are for consumer use.</div>
+    </div>
+
+    <div class="ds-block">
+      <h3>Content inset</h3>
+      <div style="width:100%;border-radius:var(--r-sm);overflow:hidden;display:grid;grid-template-columns:var(--content-inset) 1fr var(--content-inset);height:72px;">
+        <div style="background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:var(--text-eyebrow);color:var(--ink-soft);letter-spacing:var(--tracking-wide);">← inset</div>
+        <div style="background:var(--paper-2);display:flex;align-items:center;justify-content:center;font-size:var(--text-eyebrow);color:var(--ink);letter-spacing:var(--tracking-wide);">CONTENT</div>
+        <div style="background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:var(--text-eyebrow);color:var(--ink-soft);letter-spacing:var(--tracking-wide);">inset →</div>
+      </div>
+      <div class="ds-note"><span class="mono">--content-inset: clamp(80px, 15vw, 300px)</span>, use as <span class="mono">padding-inline</span> on project detail content containers. At a 1280px viewport 15vw = 192px per side, giving ~896px content width.</div>
+    </div>
+
+    <div class="ds-block">
+      <h3>Layout widths</h3>
+      <div class="table-scroll"><table class="space-table">
+        <thead><tr><th>Token</th><th>Value</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td>--max</td><td>760px</td><td>Reading column, the width body copy should sit in</td></tr>
+          <tr><td>--wide</td><td>1080px</td><td>Wide column for grids and galleries</td></tr>
+          <tr><td>--gutter</td><td>32px</td><td>Side padding keeping content off the viewport edge</td></tr>
+        </tbody>
+      </table></div>
+      <div class="ds-note">Only <span class="mono">p + p</span> spacing and the base typography are applied globally. Every other token here is for a consumer to apply.</div>
+    </div>
+
+    <footer class="ds-foot">Amie&rsquo;s Design System &middot; shared tokens and components.</footer>
+  </div></main>
+</div>
+<script src="ds-preview.js"></script>
+</body>
+</html>

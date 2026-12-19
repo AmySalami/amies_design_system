@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Typography &middot; Amie&rsquo;s Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="amies-design-system.css" />
+<link rel="stylesheet" href="ds-preview.css" />
+</head>
+<body class="ds-page">
+<div class="ds-layout">
+  <main class="ds-main"><div class="inner">
+    <header class="ds-page-head">
+      <p class="eyebrow">Foundations</p>
+      <h1>Typography</h1>
+      <p class="ds-lead">Fraunces for display, Hanken Grotesk for everything functional. Each role below names the exact tokens it is built from.</p>
+    </header>
+
+    <div class="ds-block">
+      <h3>Font families</h3>
+      <div class="swatches">
+        <div class="swatch"><div class="chip" style="background:var(--paper-2);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:34px;color:var(--secondary);">Aa</div><div class="meta"><div class="nm">Display</div><div class="hex">Fraunces, serif</div><div class="var">--font-display</div><div class="role">Headings, card titles, pull quotes, the section number.</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--paper-2);display:flex;align-items:center;justify-content:center;font-family:var(--font-body);font-size:34px;color:var(--secondary);">Aa</div><div class="meta"><div class="nm">Body</div><div class="hex">Hanken Grotesk</div><div class="var">--font-body</div><div class="role">Everything else. This is the base on <code class="mono">body</code>, which is why a badge or a tag names no family of its own.</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--paper-2);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:30px;color:var(--secondary);">Aa</div><div class="meta"><div class="nm">Mono</div><div class="hex">ui-monospace</div><div class="var">--font-mono</div><div class="role">Token names and code, in this documentation mostly.</div></div></div>
+      </div>
+    </div>
+
+    <div class="ds-block">
+      <h3>Type roles</h3>
+<div class="type-row">
+      <div><h1 style="font-size:var(--text-h1);">Title</h1></div>
+      <div class="type-spec"><b>Display / H1</b><span class="var">--font-display &middot; --weight-medium &middot; --text-h1 &middot; --leading-tight &middot; --tracking-tight &middot; --secondary</span><span class="use">Write <code>&lt;h1&gt;</code>. No class needed.</span></div>
+    </div>
+<div class="type-row">
+      <div><h2>Section title</h2></div>
+      <div class="type-spec"><b>H2</b><span class="var">--font-display &middot; --weight-medium &middot; --text-h2 &middot; --leading-tight &middot; --tracking-tight &middot; --secondary</span><span class="use">Write <code>&lt;h2&gt;</code>. No class needed.</span></div>
+    </div>
+<div class="type-row">
+      <div><h3>Subhead</h3></div>
+      <div class="type-spec"><b>H3</b><span class="var">--font-display &middot; --weight-semibold &middot; --text-h3 &middot; --tracking-snug &middot; --ink</span><span class="use">Write <code>&lt;h3&gt;</code>. No class needed.</span></div>
+    </div>
+<div class="type-row">
+      <div><span class="card-title">Card title</span></div>
+      <div class="type-spec"><b>Card title</b><span class="var">--font-display &middot; --weight-semibold &middot; --text-body &middot; --tracking-snug &middot; --ink</span><span class="use">Class <code>.card-title</code>. Display type one step under an h3.</span></div>
+    </div>
+<div class="type-row">
+      <div><span class="eyebrow">Eyebrow label</span></div>
+      <div class="type-spec"><b>Eyebrow</b><span class="var">--text-eyebrow &middot; --weight-semibold &middot; --tracking-widest &middot; --secondary &middot; uppercase</span><span class="use">Class <code>.eyebrow</code>.</span></div>
+    </div>
+<div class="type-row">
+      <div><span class="section-label"><span class="num">06</span> Section label</span></div>
+      <div class="type-spec"><b>Section label</b><span class="var">--text-eyebrow &middot; --weight-semibold &middot; --tracking-wider &middot; --secondary &middot; uppercase</span><span class="use">Class <code>.section-label</code>. The number inside is <code>--font-display</code> italic at <code>--text-btn</code>.</span></div>
+    </div>
+<div class="type-row">
+      <div><span class="field-label">Field label</span></div>
+      <div class="type-spec"><b>Field label</b><span class="var">--text-label &middot; --weight-semibold &middot; --tracking-wide &middot; --secondary &middot; uppercase</span><span class="use">Class <code>.field-label</code>. The small label above a value, as used in the label grid.</span></div>
+    </div>
+<div class="type-row">
+      <div><span>Body copy sets the pace at 18px with generous 1.7 line height for comfortable reading.</span></div>
+      <div class="type-spec"><b>Body</b><span class="var">--font-body &middot; --text-body &middot; --leading-normal &middot; --ink</span><span class="use">No class and no markup. Every page that links the system gets this on <code>body</code>.</span></div>
+    </div>
+<div class="type-row">
+      <div><span class="caption">Caption text, italic.</span></div>
+      <div class="type-spec"><b>Caption</b><span class="var">--text-caption &middot; italic &middot; --ink-soft</span><span class="use">Class <code>.caption</code>.</span></div>
+    </div>
+      <div class="ds-note">Each role is a complete bundle of family, size, weight, tracking and colour. Reach for the class or the tag, not the raw tokens, so two pages cannot assemble the same role differently.</div>
+    </div>
+
+    <div class="ds-block">
+      <h3>Size scale</h3>
+      <div class="table-scroll tok-narrow"><table class="space-table">
+        <thead><tr><th>Token</th><th>Value</th><th>Use</th></tr></thead>
+        <tbody>
+            <tr><td>--text-badge</td><td>11px</td><td></td></tr>
+            <tr><td>--text-mono</td><td>11.5px</td><td></td></tr>
+            <tr><td>--text-label</td><td>12px</td><td></td></tr>
+            <tr><td>--text-eyebrow</td><td>12.5px</td><td></td></tr>
+            <tr><td>--text-tag</td><td>13px</td><td></td></tr>
+            <tr><td>--text-caption</td><td>13.5px</td><td></td></tr>
+            <tr><td>--text-sm</td><td>14px</td><td></td></tr>
+            <tr><td>--text-btn</td><td>15px</td><td></td></tr>
+            <tr><td>--text-lead</td><td>16px</td><td></td></tr>
+            <tr><td>--text-body</td><td>18px</td><td></td></tr>
+            <tr><td>--text-body-lg</td><td>19px</td><td></td></tr>
+            <tr><td>--text-h3</td><td>21px</td><td></td></tr>
+            <tr><td>--text-icon</td><td>22px</td><td></td></tr>
+            <tr><td>--text-quote</td><td>clamp(22px,3vw,30px)</td><td></td></tr>
+            <tr><td>--text-h2</td><td>clamp(28px,3.6vw,40px)</td><td></td></tr>
+            <tr><td>--text-h1</td><td>clamp(40px,6vw,68px)</td><td></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="ds-block">
+      <h3>Weight</h3>
+      <div class="table-scroll tok-narrow"><table class="space-table">
+        <thead><tr><th>Token</th><th>Value</th><th>Use</th></tr></thead>
+        <tbody>
+            <tr><td>--weight-regular</td><td>400</td><td></td></tr>
+            <tr><td>--weight-medium</td><td>500</td><td></td></tr>
+            <tr><td>--weight-semibold</td><td>600</td><td></td></tr>
+            <tr><td>--weight-bold</td><td>700</td><td></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="ds-block">
+      <h3>Line height</h3>
+      <div class="table-scroll tok-narrow"><table class="space-table">
+        <thead><tr><th>Token</th><th>Value</th><th>Use</th></tr></thead>
+        <tbody>
+            <tr><td>--leading-tight</td><td>1.04</td><td></td></tr>
+            <tr><td>--leading-snug</td><td>1.3</td><td></td></tr>
+            <tr><td>--leading-medium</td><td>1.5</td><td></td></tr>
+            <tr><td>--leading-relaxed</td><td>1.6</td><td></td></tr>
+            <tr><td>--leading-normal</td><td>1.7</td><td></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="ds-block">
+      <h3>Letter spacing</h3>
+      <div class="table-scroll tok-narrow"><table class="space-table">
+        <thead><tr><th>Token</th><th>Value</th><th>Use</th></tr></thead>
+        <tbody>
+            <tr><td>--tracking-none</td><td>0</td><td></td></tr>
+            <tr><td>--tracking-tight</td><td>-0.02em</td><td></td></tr>
+            <tr><td>--tracking-snug</td><td>-0.01em</td><td></td></tr>
+            <tr><td>--tracking-xs</td><td>0.02em</td><td></td></tr>
+            <tr><td>--tracking-sm</td><td>0.03em</td><td></td></tr>
+            <tr><td>--tracking-wide</td><td>0.14em</td><td></td></tr>
+            <tr><td>--tracking-wider</td><td>0.16em</td><td></td></tr>
+            <tr><td>--tracking-widest</td><td>0.18em</td><td></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <footer class="ds-foot">Amie&rsquo;s Design System &middot; shared tokens and components.</footer>
+  </div></main>
+</div>
+<script src="ds-preview.js"></script>
+</body>
+</html>

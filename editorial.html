@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Editorial &middot; Amie&rsquo;s Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="amies-design-system.css" />
+<link rel="stylesheet" href="ds-preview.css" />
+</head>
+<body class="ds-page">
+<div class="ds-layout">
+  <main class="ds-main"><div class="inner">
+    <header class="ds-page-head">
+      <p class="eyebrow">Components</p>
+      <h1>Editorial</h1>
+      <p class="ds-lead">The pieces that carry writing: dividers, quotes, takeaways and notes.</p>
+    </header>
+
+    <div class="ds-block">
+      <h3>Section divider</h3>
+      <div class="ds-stage col">
+        <div class="section-divider" style="margin-bottom:0;">
+          <h3>Side projects</h3>
+          <hr class="rule">
+        </div>
+        <div class="section-divider" style="margin-bottom:0;">
+          <h3>Language and education</h3>
+          <hr class="rule">
+        </div>
+      </div>
+      <div class="ds-note"><span class="mono">.section-divider</span> opens a block with an <span class="mono">h3</span> and a hairline across the rest of the row. The heading is not <span class="mono">nowrap</span>: a long one wraps instead of pushing the row wider than the page, and <span class="mono">.rule</span> keeps a 24px floor so the line never vanishes. It carries <span class="mono">--space-section</span> below it by default, overridden to 0 in this demo only.</div>
+    </div>
+
+    <div class="ds-block">
+      <h3>Takeaway item</h3>
+      <div class="ds-stage col">
+        <div class="takeaways"><div class="take"><span class="star">&#10022;</span><div><h3>Getting a pet into the system</h3><p>A star marker, a Fraunces subhead, and a body line. Used for the key sub-sections and takeaways.</p></div></div></div>
+      </div>
+    </div>
+
+    <div class="ds-block">
+      <h3>Pull quote</h3>
+      <div class="ds-stage col">
+        <div class="pullquote"><blockquote>Why settle for a compromise when you can design the whole experience.</blockquote></div>
+      </div>
+    </div>
+
+    <div class="ds-block">
+      <h3>Post-it</h3>
+      <div class="postit-row">
+        <div class="postit">
+          <p class="eyebrow">How might we</p>
+          <p class="postit-body">Bring scattered data into one clear view, so doctors can recommend vaccines without the worry of doubling up?</p>
+        </div>
+        <div class="postit postit-sage postit-tilt-right postit-stagger">
+          <p class="eyebrow">Goal</p>
+          <p class="postit-body">Doctors will read a patient's history as easily as a doctor who has known them for years.</p>
+        </div>
+      </div>
+      <div class="ds-note"><span class="mono">.postit</span>: 280px square, <span class="mono">--r-sm</span> corners, tilted 1.5deg left. Add <span class="mono">.postit-sage</span> for the sage surface, <span class="mono">.postit-tilt-right</span> to lean the other way, <span class="mono">.postit-stagger</span> to drop it a quarter of its own height. Wrap a pair in <span class="mono">.postit-row</span>, which stacks and drops both the square ratio and the stagger under 767px. Resize one note by setting <span class="mono">--postit-size</span> on it. The sage variant fills with <span class="mono">--sage-soft</span>, not <span class="mono">--sage</span>: navy on full sage reaches only 3.5:1, below the 4.5:1 needed at this text size.</div>
+    </div>
+
+    <div class="ds-block">
+      <h3>Highlight</h3>
+      <div class="ds-stage col">
+        <p style="margin:0;font-size:var(--text-body);">Focused time turns an abstract countdown into a <mark>shared journey</mark> you take together.</p>
+      </div>
+    </div>
+
+    <footer class="ds-foot">Amie&rsquo;s Design System &middot; shared tokens and components.</footer>
+  </div></main>
+</div>
+<script src="ds-preview.js"></script>
+</body>
+</html>
