@@ -1,6 +1,6 @@
 /* =========================================================
    Amie's Design System — Design Tokens
-   Version 1.2.0
+   Version 1.3.0
    Single source of truth. Edit a value here and it updates
    every project that loads this file. Bump the version above
    and tag the commit whenever this file changes, so a consumer
@@ -145,6 +145,8 @@ body h3{font-family:var(--font-display);font-weight:var(--weight-semibold);font-
    ========================================================= */
 
 /* ---- type labels ---- */
+.field-label,.glance .cell h4{font-size:var(--text-label);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-wide);text-transform:uppercase;color:var(--secondary);}
+.caption{font-size:var(--text-caption);font-style:italic;color:var(--ink-soft);}
 .eyebrow{font-size:var(--text-eyebrow);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-widest);text-transform:uppercase;color:var(--secondary);}
 .section-label{font-size:var(--text-eyebrow);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-wider);text-transform:uppercase;color:var(--secondary);display:flex;align-items:center;gap:12px;}
 .section-label .num{color:var(--ink);font-family:var(--font-display);font-style:italic;font-weight:var(--weight-regular);letter-spacing:var(--tracking-none);text-transform:none;font-size:var(--text-btn);}
@@ -189,11 +191,28 @@ body h3{font-family:var(--font-display);font-weight:var(--weight-semibold);font-
 .card-label .card-meta{font-size:var(--text-sm);color:var(--white-soft);}
 .card-content:hover .card-label{opacity:1;}
 
+/* ---- project card ----
+   Image on top, text below, all of it visible at all times. This is NOT
+   .card-content, which hides its label until hover. The whole card is one link.
+   The grid deliberately owns no breakpoint: when a page needs these cards to
+   flip to one column in step with something else on that page, the page sets
+   --card-project-min or adds its own media query. */
+.card-project{display:block;text-decoration:none;color:inherit;}
+.card-project .frame{position:relative;aspect-ratio:16/10;border-radius:var(--r-lg);overflow:hidden;background:var(--paper-2);display:flex;align-items:center;justify-content:center;transition:transform .35s ease;}
+.card-project:hover .frame{transform:translateY(-4px);}
+.card-project .frame img{width:100%;height:100%;object-fit:cover;display:block;}
+.card-project .frame .pending{font-size:var(--text-sm);font-weight:var(--weight-semibold);color:var(--ink-soft);}
+.card-project .body{padding-top:var(--space-block);}
+.card-project .card-title{margin-bottom:var(--space-paragraph);}
+.card-project .desc{font-size:var(--text-sm);line-height:var(--leading-medium);color:var(--ink-soft);margin-bottom:var(--space-block);}
+.card-project .tags{display:flex;flex-wrap:wrap;gap:8px;}
+.card-project-grid{--card-project-min:320px;--card-project-gap:var(--space-block);display:grid;grid-template-columns:repeat(auto-fill,minmax(min(var(--card-project-min),100%),1fr));gap:var(--card-project-gap);}
+
 /* ---- label grid (glance) ---- */
 .glance{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;width:100%;}
 .glance.cols-3{grid-template-columns:repeat(3,1fr);}
 .glance .cell{background:var(--paper);padding:22px 22px;}
-.glance .cell h4{font-size:var(--text-label);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-wide);text-transform:uppercase;color:var(--secondary);margin-bottom:10px;}
+.glance .cell h4{margin-bottom:10px;}
 .glance .cell p{margin:0;font-size:var(--text-btn);color:var(--ink);}
 
 /* ---- image slot ---- */
