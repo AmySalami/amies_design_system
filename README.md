@@ -1,8 +1,8 @@
 # Amie's Design System
 
-[![Open Live Preview](https://img.shields.io/badge/Open-Live_Preview-ffc400?style=for-the-badge&labelColor=1e3258)](https://amysalami.github.io/amies_design_system/amies-design-system.html)
+[![Open Live Preview](https://img.shields.io/badge/Open-Live_Preview-ffc400?style=for-the-badge&labelColor=1e3258)](https://amysalami.github.io/amies_design_system/index.html)
 
-Open the live preview: https://amysalami.github.io/amies_design_system/amies-design-system.html
+Open the live preview: https://amysalami.github.io/amies_design_system/index.html
 
 The central design system (design tokens and reusable components) for every project.
 This is the single source of truth, edit a token here and only here.
@@ -11,8 +11,17 @@ This is the single source of truth, edit a token here and only here.
 
 ```
 .
-├── amies-design-system.css     # tokens (color, font, spacing, radius, elevation)
-├── amies-design-system.html    # the preview page for the system
+├── amies-design-system.css     # the system: tokens and shared components
+├── index.html                  # preview site, overview page
+├── color.html                  # one page per topic, linked from the sidebar
+├── typography.html
+├── spacing.html
+├── shape.html
+├── buttons.html · navigation.html · badges.html
+├── cards.html · editorial.html · media.html
+├── ds-preview.css              # chrome for the preview site, not part of the system
+├── ds-preview.js               # the sidebar, built from one nav list
+├── amies-design-system.html    # redirect to index.html, keeps older links working
 └── README.md
 ```
 
@@ -25,7 +34,7 @@ actually use it (portfolio, products) are consumers in their own repos, not in h
 python3 -m http.server 8000
 ```
 
-Open `http://localhost:8000/amies-design-system.html`
+Open `http://localhost:8000/index.html`
 (it has to be served over http, not by double clicking the file open directly)
 
 ## Editing tokens
@@ -34,7 +43,8 @@ Edit a value in `amies-design-system.css` (for example `--accent`), then commit 
 The preview page updates immediately. Each consumer has to be synced separately
 (see the process in that repo's README).
 
-Bump `Version` in the header comment of `amies-design-system.css` and tag the commit
+Bump `Version` in the header comment of `amies-design-system.css`, in `VERSION` at the
+top of `ds-preview.js` so the sidebar shows it, and tag the commit
 (`git tag v1.0.1 && git push --tags`). A consumer vendors the file by copying it, so
 the number in the header is the only way to tell which copy it has.
 

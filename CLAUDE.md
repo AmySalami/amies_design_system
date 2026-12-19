@@ -28,13 +28,19 @@ of Amie's projects.
 
 ## Files
 
-- `amies-design-system.css` — all design tokens (CSS custom properties). This
+- `amies-design-system.css` — all design tokens and shared components. This
   is the single source of truth. Edit tokens here only.
-- `amies-design-system.html` — preview page that documents every
-  token and component. Links the CSS above.
+- `index.html` plus one page per topic (`color`, `typography`, `spacing`,
+  `shape`, `buttons`, `navigation`, `badges`, `cards`, `editorial`, `media`) —
+  the preview site. Every token and every component is documented across these.
+- `ds-preview.css` and `ds-preview.js` — chrome for the preview site only, never
+  part of the system. The sidebar is built from the `NAV` list in the JS, so a
+  new page is registered there once and never copied into each file by hand.
+- `amies-design-system.html` — a redirect to `index.html`, kept so links shared
+  before the split still work. Do not add content to it.
 - `README.md` — usage, local preview, layering principle.
 
-Live preview: https://amysalami.github.io/amies_design_system/amies-design-system.html
+Live preview: https://amysalami.github.io/amies_design_system/index.html
 
 ## Token system (the rules that matter)
 
@@ -63,13 +69,23 @@ Serve over http (not file://) so the CSS loads:
 
 ```bash
 python3 -m http.server 8000
-# open http://localhost:8000/amies-design-system.html
+# open http://localhost:8000/index.html
 ```
 
 ## Preview page conventions
 
-When adding a new component to `amies-design-system.html`, follow this rule for
-whether to wrap it in `.ds-stage`:
+Adding a component means three things: the CSS, a demo block on the right topic
+page, and a `.ds-note` under the demo naming the classes and saying when to use
+it over a neighbour. Adding a whole page means adding it to `NAV` in
+`ds-preview.js` as well.
+
+Every token must appear by name somewhere in the preview. The size, weight,
+leading and tracking tables on the typography page are generated from the CSS,
+so they stay complete on their own, but a new colour, radius or shadow needs its
+own swatch or card with the token name printed on it.
+
+When adding a new component demo, follow this rule for whether to wrap it in
+`.ds-stage`:
 
 - **Use `.ds-stage`** when the component has no visible frame of its own.
   Examples: buttons, badges, tags, nav bar, pull quote.
