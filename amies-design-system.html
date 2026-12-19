@@ -13,11 +13,9 @@
 
   *{box-sizing:border-box;margin:0;padding:0;}
   html{scroll-behavior:smooth;}
-  body{
-    background:var(--paper);color:var(--ink);
-    font-family:var(--font-body);
-    font-size:var(--text-body);line-height:var(--leading-normal);-webkit-font-smoothing:antialiased;
-  }
+  /* family, size, leading and colour come from the design system's own base
+     rule: the preview page must prove that linking the file is enough. */
+  body{background:var(--paper);-webkit-font-smoothing:antialiased;}
   a{color:inherit;}
 
   /* ---------------- DOC SHELL ---------------- */

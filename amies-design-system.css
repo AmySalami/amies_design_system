@@ -1,6 +1,6 @@
 /* =========================================================
    Amie's Design System — Design Tokens
-   Version 1.1.0
+   Version 1.2.0
    Single source of truth. Edit a value here and it updates
    every project that loads this file. Bump the version above
    and tag the commit whenever this file changes, so a consumer
@@ -120,6 +120,14 @@
   --tracking-wider:0.16em;
   --tracking-widest:0.18em;
 }
+
+/* ---- base typography ----
+   The base a consumer gets just by linking this file. Without it a page that
+   sets no font of its own falls back to the browser default, which is why
+   .badge, .tag and the rest never named a font family: they inherit from here.
+   Declared on body, so it wins over a framework reset that sets the family on
+   html, whichever file loads first. */
+body{font-family:var(--font-body);font-size:var(--text-body);line-height:var(--leading-normal);color:var(--ink);}
 
 /* ---- spacing rules ---- */
 /* only p+p is applied globally — other spacing tokens are for consumer use */
